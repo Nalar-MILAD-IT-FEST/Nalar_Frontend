@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { cn } from '@/ui/cn'
-import waving from '@/ui/assets/nala/nala-hello.webp'
-import thinking from '@/ui/assets/nala/nala-curious.webp'
-import asking from '@/ui/assets/nala/nala-point.webp'
-import proud from '@/ui/assets/nala/nala-cheer.webp'
-import calm from '@/ui/assets/nala/nala-shy.webp'
-import teacher from '@/ui/assets/nala/nala-turn.webp'
+import idleVideo from '@/ui/assets/nala/nala-idle.webm'
+import idlePoster from '@/ui/assets/nala/nala-idle.webp'
 
 export type MascotPose = 'waving' | 'thinking' | 'asking' | 'proud' | 'calm' | 'teacher'
 
-const poseSrc: Record<MascotPose, string> = { waving, thinking, asking, proud, calm, teacher }
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export interface NalaMascotProps {
   pose?: MascotPose
@@ -33,6 +30,7 @@ export function NalaMascot({
   alt = 'Nala, maskot asisten penalaran NALAR',
 }: NalaMascotProps) {
   const [internalBubble, setInternalBubble] = useState<string | null>(null)
+  const [reduced] = useState(prefersReducedMotion)
 
   const activeBubble = speechBubble !== undefined ? speechBubble : internalBubble
 
@@ -102,15 +100,18 @@ export function NalaMascot({
         </div>
       )}
 
-      <img
-        key={pose}
-        src={poseSrc[pose]}
+      <video
+        src={idleVideo}
+        poster={idlePoster}
         width={size}
         height={size}
-        alt=""
+        autoPlay={!reduced}
+        loop
+        muted
+        playsInline
         aria-hidden="true"
         draggable={false}
-        className="block h-auto w-auto animate-nala-swap select-none transition-transform duration-250 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/mascot:-translate-y-1 group-hover/mascot:scale-[1.02] group-active/mascot:translate-y-0.5 group-active/mascot:scale-[.98] motion-reduce:animate-none"
+        className="block h-auto w-auto select-none transition-transform duration-250 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/mascot:-translate-y-1 group-hover/mascot:scale-[1.02] group-active/mascot:translate-y-0.5 group-active/mascot:scale-[.98]"
       />
     </div>
   )
