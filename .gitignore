@@ -1,0 +1,31 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.local
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.superpowers/
+.vercel/
+.DS_Store
+
+*.md
+*.MD
+*.markdown
+docs/
+ops/
+
+# .agents/
+# .claude/
+# .codex/
+# .impeccable/
+# .opencode/
+# .antigravity/
+# .github/agents/
+# .github/hooks/
+# .github/skills/
+# skills-lock.json
+# opencode.json
