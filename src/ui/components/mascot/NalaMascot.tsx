@@ -103,13 +103,14 @@ export function NalaMascot({
       )}
 
       <img
+        key={pose}
         src={poseSrc[pose]}
         width={size}
         height={size}
         alt=""
         aria-hidden="true"
         draggable={false}
-        className="block h-auto w-auto select-none transition-transform duration-250 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/mascot:-translate-y-1 group-hover/mascot:scale-[1.02] group-active/mascot:translate-y-0.5 group-active/mascot:scale-[.98]"
+        className="block h-auto w-auto animate-nala-swap select-none transition-transform duration-250 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/mascot:-translate-y-1 group-hover/mascot:scale-[1.02] group-active/mascot:translate-y-0.5 group-active/mascot:scale-[.98] motion-reduce:animate-none"
       />
     </div>
   )
