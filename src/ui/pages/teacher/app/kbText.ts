@@ -35,4 +35,14 @@ export const jobFailure: Readonly<Record<string, string>> = {
   MISSION_TARGETS_UNAVAILABLE: 'Basis pengetahuan ini perlu sedikitnya dua konsep yang disetujui.',
   MISSION_ITEMS_CHANGED: 'Basis pengetahuan berubah saat draf disusun. Coba lagi.',
   MISSION_SOURCES_CHANGED: 'Materi berubah saat draf disusun. Coba lagi.',
+  MISSION_TARGET_SELECTION_INVALID: 'Konsep yang disetujui belum cukup untuk dipilih. Setujui lebih banyak konsep di basis pengetahuan.',
+  MISSION_GENERATION_INVALID: 'Pembuatan misi gagal. Silakan coba lagi.',
+  model_call_rejected: 'Layanan AI sedang tidak tersedia. Coba lagi nanti.',
+  upstream_unavailable: 'Layanan AI sedang sibuk. Coba lagi beberapa menit lagi.',
+  timeout: 'Layanan AI sedang sibuk. Coba lagi beberapa menit lagi.',
+  unreachable: 'Layanan AI sedang sibuk. Coba lagi beberapa menit lagi.',
+}
+
+export const generateFailure: Readonly<Record<string, string>> = {
+  ai_output_invalid: 'Draf belum lolos pemeriksaan kualitas. Coba buat ulang.',
 }
