@@ -92,6 +92,7 @@
   --animate-nala-jump: nala-jump 720ms cubic-bezier(.33, 1, .68, 1) 380ms both;
   --animate-nala-wave: nala-wave 560ms ease-in-out 380ms 2 both;
   --animate-nala-blink: nala-blink 220ms ease-in-out 1500ms both;
+  --animate-nala-swap: fade-in 520ms cubic-bezier(.4, 0, .2, 1) both;
   --animate-note-in: note-in 240ms cubic-bezier(.23, 1, .32, 1) 120ms both;
   --animate-file-in: file-in 260ms cubic-bezier(.23, 1, .32, 1) both;
   --animate-loader-appear: loader-appear 240ms cubic-bezier(.23, 1, .32, 1) 200ms forwards;
