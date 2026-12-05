@@ -6519,6 +6519,17 @@
       },
       "RoleOut": {
         "properties": {
+          "class_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Name"
+          },
           "role": {
             "title": "Role",
             "type": "string"

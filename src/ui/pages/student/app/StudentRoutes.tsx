@@ -11,13 +11,15 @@ export function StudentRoutes({ service, identity }: { service: StudentService; 
   const { pathname } = useLocation()
   const schoolId = pathname.split('/')[2] ?? ''
   const base = `/student/${schoolId}`
-  const school = identity.memberships.find((item) => item.role === 'student' && item.schoolId.toLowerCase() === schoolId.toLowerCase())?.schoolName ?? ''
+  const membership = identity.memberships.find((item) => item.role === 'student' && item.schoolId.toLowerCase() === schoolId.toLowerCase())
+  const school = membership?.schoolName ?? ''
+  const detail = membership?.className ? `Kelas ${membership.className} · ${school}` : school
   const nav = [
     { label: 'Misi saya', icon: 'target', to: base },
     { label: 'Gabung sesi', icon: 'monitor', to: `${base}/join` },
     { label: 'Refleksi', icon: 'message', to: `${base}/reflections` },
   ] as const
-  return <StudentShell title={pathname.includes('/missions/') ? 'Misi saya / Mulai' : pathname.endsWith('/reflections') ? 'Refleksi' : 'Misi saya'} user={identity.fullName} detail={school} nav={nav} home={base} join={`${base}/join`} review={false}>
+  return <StudentShell title={pathname.includes('/missions/') ? 'Misi saya / Mulai' : pathname.endsWith('/reflections') ? 'Refleksi' : 'Misi saya'} user={identity.fullName} detail={detail} nav={nav} home={base} join={`${base}/join`} review={false}>
     <Routes>
       <Route path=":schoolId" element={<StudentHomePage service={service} base={base} user={identity.fullName} />} />
       <Route path=":schoolId/missions/:publicationId/start" element={<StudentStartPage service={service} base={base} />} />

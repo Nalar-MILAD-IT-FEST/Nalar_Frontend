@@ -28,7 +28,10 @@ function mapIdentity(value: unknown): Identity | null {
     if (!isRecord(membership) || (membership.role !== 'school_admin' && membership.role !== 'teacher' && membership.role !== 'student')
       || typeof membership.school_id !== 'string' || !uuid.test(membership.school_id)
       || typeof membership.school_name !== 'string') return null
-    memberships.push({ role: membership.role, schoolId: membership.school_id, schoolName: membership.school_name })
+    memberships.push({
+      role: membership.role, schoolId: membership.school_id, schoolName: membership.school_name,
+      className: typeof membership.class_name === 'string' ? membership.class_name : null,
+    })
   }
   return {
     userId: value.user_id,

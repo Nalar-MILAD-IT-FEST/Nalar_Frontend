@@ -4,6 +4,7 @@ export interface SchoolMembership {
   readonly role: SchoolRole
   readonly schoolId: string
   readonly schoolName: string
+  readonly className?: string | null
 }
 
 export interface Identity {

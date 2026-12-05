@@ -17,7 +17,7 @@ const upcomingMission = '00000000-0000-4000-8000-00000000000c'
 const doneMission = '00000000-0000-4000-8000-00000000000d'
 const session = '00000000-0000-4000-8000-00000000000e'
 const base = `/student/${school}`
-const identity: Identity = { userId: '00000000-0000-4000-8000-000000000001', fullName: 'Raka Pratama', isPlatformAdmin: false, memberships: [{ role: 'student', schoolId: school, schoolName: 'SMPN 5 Yogyakarta' }] }
+const identity: Identity = { userId: '00000000-0000-4000-8000-000000000001', fullName: 'Raka Pratama', isPlatformAdmin: false, memberships: [{ role: 'student', schoolId: school, schoolName: 'SMPN 5 Yogyakarta', className: '8B' }] }
 const account: AccountDependencies = {
   signIn: { execute: async () => ({ userId: identity.userId, expiresAt: 2000000000 }) },
   signOut: { execute: async () => {} },
@@ -92,6 +92,11 @@ describe('signed-in student pages', () => {
     expect(within(screen.getByRole('region', { name: 'Jadwal' })).getByText('Mendorong lemari')).toBeInTheDocument()
     expect(within(screen.getByRole('region', { name: 'Sudah lewat' })).getByText('Tarik tambang')).toBeInTheDocument()
     expect(screen.queryByText('Pratinjau · data contoh')).not.toBeInTheDocument()
+  })
+
+  it('shows the student class and school in the sidebar', async () => {
+    open(base, backend())
+    expect(await screen.findByText('Kelas 8B · SMPN 5 Yogyakarta')).toBeInTheDocument()
   })
 
   it('says so plainly when there is no mission at all', async () => {

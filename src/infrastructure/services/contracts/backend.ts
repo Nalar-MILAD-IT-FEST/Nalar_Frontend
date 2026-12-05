@@ -4489,6 +4489,8 @@ export interface components {
         Role: "school_admin" | "teacher" | "student";
         /** RoleOut */
         RoleOut: {
+            /** Class Name */
+            class_name?: string | null;
             /** Role */
             role: string;
             /**

@@ -30,10 +30,24 @@ describe('Current identity HTTP boundary', () => {
     expect(identity).toEqual({
       userId: '00000000-0000-4000-8000-000000000001', fullName: 'Ayu', email: 'ayu@sekolah.id',
       memberships: [
-        { role: 'teacher', schoolId: '00000000-0000-4000-8000-000000000002', schoolName: 'Sekolah A' },
-        { role: 'school_admin', schoolId: '00000000-0000-4000-8000-000000000003', schoolName: 'Sekolah B' },
+        { role: 'teacher', schoolId: '00000000-0000-4000-8000-000000000002', schoolName: 'Sekolah A', className: null },
+        { role: 'school_admin', schoolId: '00000000-0000-4000-8000-000000000003', schoolName: 'Sekolah B', className: null },
       ], isPlatformAdmin: false,
     })
+  })
+
+  it('maps the active class name and defaults it to null when absent', async () => {
+    const identity = await reader(async () => Response.json({
+      ...me,
+      roles: [
+        { role: 'student', school_id: '00000000-0000-4000-8000-000000000004', school_name: 'Sekolah C', class_name: '8B' },
+        { role: 'teacher', school_id: '00000000-0000-4000-8000-000000000002', school_name: 'Sekolah A', class_name: null },
+      ],
+    })).execute()
+    expect(identity.memberships).toEqual([
+      { role: 'student', schoolId: '00000000-0000-4000-8000-000000000004', schoolName: 'Sekolah C', className: '8B' },
+      { role: 'teacher', schoolId: '00000000-0000-4000-8000-000000000002', schoolName: 'Sekolah A', className: null },
+    ])
   })
 
   it('passes an abort signal to the private identity read', async () => {
