@@ -50,7 +50,8 @@ export function TeacherMissionPage({ service, kb, base, schoolId }: { service: T
     const [version, detail, history] = await Promise.all([number ? service.missionVersion(missionId, number, signal) : null, kb.detail(mission.knowledge_base_id, signal).catch(() => null), service.missionVersions(missionId, signal).catch((): VersionHistory[] => [])])
     const comparisonBase = version?.base_version_number
       ? await service.missionVersion(missionId, version.base_version_number, signal).catch(() => null) : null
-    const revisionRequest = requestedJob && mission.can_edit ? await service.revisionRequest(missionId, requestedJob, signal).catch(() => null) : null
+    const requestedKind = requestedJob && mission.can_edit ? (await kb.job(requestedJob, signal).catch(() => null))?.kind : null
+    const revisionRequest = requestedJob && requestedKind === 'mission_revise' ? await service.revisionRequest(missionId, requestedJob, signal).catch(() => null) : null
     return { mission, version, detail, history, revisionRequest, comparisonBase: comparisonBase?.id === version?.base_version_id ? comparisonBase : null }
   }, [service, kb, schoolId, missionId, requested, requestedJob, archivedLibrary])
   const { data, error, online, refresh } = useLiveResource(read, noPollMs)
