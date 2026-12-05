@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { BrandMark } from '@/ui/components/brand/BrandMark'
-import nalaAsk from '@/ui/assets/nala-ask.svg'
+import nalaAsk from '@/ui/assets/nala/nala-point.webp'
 import styles from './Login.styles'
 
 /** The account page frame: the form side on paper, and the dark illustration side. Shared by sign-in and the preview screens. */
@@ -18,7 +18,7 @@ export function AccountLayout({ children, illustration }: { children: ReactNode;
       {illustration ?? <>
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 27V15.5a9 9 0 0 1 18 0V27" fill="none" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" /><circle cx="16" cy="21" r="3.4" fill="currentColor" /></svg>
       <div>
-        <img src={nalaAsk} width="96" height="97" alt="" />
+        <img src={nalaAsk} width="96" height="96" alt="" />
         <p>Apa yang membuatmu yakin? Gaya apa saja yang bekerja pada kelereng itu?</p>
         <p>NALAR membantu guru memahami cara siswa berpikir.</p>
       </div>
