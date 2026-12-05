@@ -4,6 +4,8 @@ import { Link, useLocation } from 'react-router'
 import { cn } from '@/ui/cn'
 import { BrandMark } from '@/ui/components/brand/BrandMark'
 import { Dialog } from '@/ui/components/dialog/Dialog'
+import { Button } from '@/ui/components/button/Button'
+import { buttonClass } from '@/ui/components/button/buttonStyles'
 import { Icon } from '@/ui/components/icon/Icon'
 import { activeNavTarget } from '@/ui/components/navigation/activeNav'
 import { shell } from '@/ui/components/navigation/shellClasses'
@@ -90,38 +92,23 @@ export function StudentShell({ title, user, detail, nav = items, home = '/review
     <Dialog
       open={confirmSignOut}
       onClose={() => setConfirmSignOut(false)}
-      title="Konfirmasi keluar"
-      description="Apakah kamu yakin ingin keluar dari akun ini? Sesi belajarmu saat ini akan diakhiri."
+      title="Keluar dari akun?"
+      description="Sesi belajarmu akan diakhiri. Pastikan jawaban atau aktivitasmu sudah tersimpan sebelum keluar."
       icon="logout"
       tone="danger"
       variant="student"
-      className="w-[min(460px,calc(100vw-32px))]"
     >
-      <div className="flex flex-col gap-4.5 pt-1">
-        <div className="flex items-start gap-3 rounded-2xl border border-[color-mix(in_srgb,var(--color-danger-text)_18%,transparent)] bg-[color-mix(in_srgb,var(--color-danger-bg)_45%,var(--color-surface))] p-3.5 text-[12.5px] leading-[19px] text-text-secondary">
-          <span className="mt-1.5 size-2 rounded-full bg-danger-text shrink-0" />
-          <span>Pastikan seluruh aktivitas atau jawaban telah tersimpan. Kamu dapat masuk kembali ke akun kapan saja.</span>
-        </div>
-
-        <div className="flex items-center justify-end gap-2.5 pt-2">
-          <button
-            type="button"
-            className="px-5 py-2 min-h-10 inline-flex items-center justify-center font-semibold text-[13.5px] rounded-pill border border-control-border bg-surface text-ink hover:bg-surface-muted hover:border-text-muted transition-all duration-150 active:scale-[0.98] cursor-pointer shadow-2xs"
-            onClick={() => setConfirmSignOut(false)}
-          >
-            Batal
-          </button>
-          <Link
-            to="/login"
-            state={{ signOut: true }}
-            aria-label="Ya, keluar"
-            className="px-5 py-2 min-h-10 inline-flex items-center justify-center gap-2 font-bold text-[13.5px] rounded-pill bg-danger-hover text-white [box-shadow:0_2px_8px_rgb(220_38_38_/_28%)] hover:bg-red-700 hover:[box-shadow:0_4px_14px_rgb(220_38_38_/_38%)] hover:[transform:translateY(-1px)] transition-all duration-150 active:scale-[0.98] no-underline"
-            onClick={() => setConfirmSignOut(false)}
-          >
-            <Icon name="logout" size={15} />
-            <span>Ya, keluar</span>
-          </Link>
-        </div>
+      <div className="mt-6 flex flex-wrap justify-end gap-3">
+        <Button tone="secondary" variant="student" onClick={() => setConfirmSignOut(false)}>Batal</Button>
+        <Link
+          to="/login"
+          state={{ signOut: true }}
+          aria-label="Ya, keluar"
+          className={buttonClass('danger', 'student')}
+          onClick={() => setConfirmSignOut(false)}
+        >
+          Keluar
+        </Link>
       </div>
     </Dialog>
   </div>
