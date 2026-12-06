@@ -31,6 +31,23 @@ function useScrolledPast(ref: RefObject<HTMLElement | null>): boolean {
   return scrolled
 }
 
+/** True while the page is scrolling down past the header; scrolling up brings the header back. */
+function useHiddenOnScrollDown(): boolean {
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - lastY) < 6) return // ponytail: ignore trackpad jitter
+      setHidden(y > lastY && y > 80)
+      lastY = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return hidden
+}
+
 /**
  * Every `[data-reveal]` block rises in once it scrolls into view. JavaScript applies the hidden state, so the
  * content is visible without it, and reduced motion never hides anything.
@@ -59,6 +76,7 @@ export function Landing() {
   const page = useRef<HTMLDivElement>(null)
   const sentinel = useRef<HTMLSpanElement>(null)
   const scrolled = useScrolledPast(sentinel)
+  const hidden = useHiddenOnScrollDown()
   const active = useActiveSection(sectionIds)
   const reduced = usePrefersReducedMotion()
   const [closingWow, setClosingWow] = useState(false)
@@ -69,7 +87,7 @@ export function Landing() {
     <span ref={sentinel} className={styles.sentinel} aria-hidden="true" />
 
     {/* The header from the previous landing: full width at the top, an island pill once the page scrolls. */}
-    <header className={styles.navbar} data-scrolled={scrolled}>
+    <header className={styles.navbar} data-scrolled={scrolled} data-hidden={hidden}>
       <div className={styles.navInner}>
         <a href="#beranda" className={styles.navBrand} aria-label="NALAR, kembali ke atas">
           <BrandMark size={scrolled ? 24 : 26} />
