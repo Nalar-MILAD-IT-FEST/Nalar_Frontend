@@ -11,6 +11,7 @@ import { DialogueStory } from './components/DialogueStory'
 import { EvidenceReport } from './components/EvidenceReport'
 import { Faq } from './components/Faq'
 import { NalaHero } from './components/NalaHero'
+import { NalaStory } from './components/NalaStory'
 import { ProjectorSection } from './components/ProjectorSection'
 import { LandingMenu } from './LandingMenu'
 import { SECTIONS } from './landingContent'
@@ -105,6 +106,7 @@ export function Landing() {
 
     <main id="konten-utama">
       <NalaHero />
+      <NalaStory />
       <ProjectorSection />
       <DialogueStory />
       <EvidenceReport />

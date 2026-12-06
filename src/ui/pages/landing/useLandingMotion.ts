@@ -1,5 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import type { RefObject } from 'react'
+import { HERO_STEPS } from '@/ui/pages/landing/landingContent'
+import type { HeroPose } from '@/ui/pages/landing/landingContent'
 
 const reducedQuery = '(prefers-reduced-motion: reduce)'
 const canMatch = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -67,4 +69,20 @@ export function useActiveIndex(ref: RefObject<HTMLElement | null>, selector: str
     return () => observer.disconnect()
   }, [ref, selector])
   return active
+}
+
+// The pinned scroll, as a fraction of its run: Nala climbs into frame until RISE, the story fades in until FOCUS, the steps share the span up to END, and Nala waves goodbye in what is left.
+export const RISE = 0.04
+export const FOCUS = 0.08
+export const END = 0.95
+export const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
+
+export interface HeroFrame { step: number; pose: HeroPose }
+
+export function frameAt(progress: number): HeroFrame {
+  if (progress >= END) return { step: HERO_STEPS.length - 1, pose: 'bye' }
+  const story = clamp((progress - FOCUS) / (END - FOCUS)) * HERO_STEPS.length
+  const step = Math.min(HERO_STEPS.length - 1, Math.floor(story))
+  const { poses } = HERO_STEPS[step]
+  return { step, pose: poses[Math.min(poses.length - 1, Math.floor((story - step) * poses.length))] }
 }

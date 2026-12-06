@@ -2,7 +2,8 @@ import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import { Landing } from './Landing'
-import { DIALOGUE, HERO_LINES, SECTIONS } from './landingContent'
+import { DIALOGUE, HERO_LINES, HERO_STEPS, SECTIONS } from './landingContent'
+import { frameAt } from './useLandingMotion'
 
 const page = () => render(<MemoryRouter><Landing /></MemoryRouter>)
 
@@ -43,5 +44,15 @@ describe('landing page', () => {
   it('makes no statistics, endorsement or regulatory claims', () => {
     page()
     expect(document.body.textContent).not.toMatch(/PISA|OECD|Permendikdasmen|SKB|UU PDP|Kemendikdasmen|disetujui (oleh )?(kementerian|pemerintah)|bersertifikat|terbukti|rating|ulasan|\d+(,\d+)?\s?%|\d+\.\d{3}\+?/)
+  })
+
+  it('walks the hero scroll through every pose in order, ending on goodbye', () => {
+    const seen: string[] = []
+    for (let p = 0; p <= 1; p += 0.001) {
+      const { pose } = frameAt(p)
+      if (seen.at(-1) !== pose) seen.push(pose)
+    }
+    expect(seen).toEqual([...HERO_STEPS.flatMap((step) => step.poses), 'bye'])
+    expect(frameAt(0)).toEqual({ step: 0, pose: 'wave' })
   })
 })
