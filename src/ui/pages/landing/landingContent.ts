@@ -22,6 +22,21 @@ export const HERO_SCENES: readonly { scene: HeroScene; mood: AliveMood; ms: numb
   { scene: 'evidence', mood: 'calm', ms: 4600 },
 ]
 
+export type HeroPose = 'wave' | 'turn-wave' | 'curious' | 'turn' | 'content' | 'wow' | 'open' | 'cheer' | 'bye'
+export type HeroCard = 'hello' | 'ask' | 'answer' | 'evidence' | 'count'
+
+/**
+ * The hero's scroll story. Each step is a slice of the pinned scroll: its poses are Nala's keyframes, played in order
+ * as the reader scrolls through the slice, and its card is what lands beside her.
+ */
+export const HERO_STEPS: readonly { word: string; line: string; poses: readonly HeroPose[]; card: HeroCard }[] = [
+  { word: 'menyapa', line: 'Siswa membuka misi dari guru. Nala memperkenalkan diri, tanpa kunci jawaban.', poses: ['wave', 'turn-wave'], card: 'hello' },
+  { word: 'bertanya', line: 'Pertanyaan pembanding menguji gagasan siswa sendiri, satu langkah setiap kali.', poses: ['curious'], card: 'ask' },
+  { word: 'mendengar', line: 'Siswa menjelaskan dengan kata-katanya sendiri. Nala menunggu, tidak menilai.', poses: ['turn', 'content'], card: 'answer' },
+  { word: 'menemukan', line: 'Saat siswa berubah pikiran, kalimat itu ditandai sebagai bukti penalaran.', poses: ['wow'], card: 'evidence' },
+  { word: 'melapor', line: 'Guru melihat pola seluruh kelas, lengkap dengan kutipan jawaban siswa.', poses: ['open', 'cheer'], card: 'count' },
+]
+
 export const HERO_LINES = {
   greeting: 'Halo, aku Nala. Aku tidak memberi jawaban. Aku bertanya.',
   probe: 'Kamu bilang dorongannya habis. Kalau begitu, kenapa pesawat luar angkasa tetap melaju walau mesinnya mati?',
