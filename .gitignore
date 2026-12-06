@@ -17,6 +17,8 @@ test-results/
 *.markdown
 docs/
 ops/
+/Capaian_Pembelajaran_Nasional.pdf
+/test-pdf/
 
 # .agents/
 # .claude/
