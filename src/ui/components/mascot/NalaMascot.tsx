@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { cn } from '@/ui/cn'
 import idleVideo from '@/ui/assets/nala/nala-idle.webm'
+import idleVideoHevc from '@/ui/assets/nala/nala-idle.mov'
 import idlePoster from '@/ui/assets/nala/nala-idle.webp'
 
 export type MascotPose = 'waving' | 'thinking' | 'asking' | 'proud' | 'calm' | 'teacher'
@@ -101,7 +102,6 @@ export function NalaMascot({
       )}
 
       <video
-        src={idleVideo}
         poster={idlePoster}
         width={size}
         height={size}
@@ -111,8 +111,12 @@ export function NalaMascot({
         playsInline
         aria-hidden="true"
         draggable={false}
-        className="block h-auto w-auto select-none transition-transform duration-250 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/mascot:-translate-y-1 group-hover/mascot:scale-[1.02] group-active/mascot:translate-y-0.5 group-active/mascot:scale-[.98]"
-      />
+        style={{ width: size }}
+        className="block aspect-square h-auto max-w-full bg-transparent object-contain select-none transition-transform duration-250 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/mascot:-translate-y-1 group-hover/mascot:scale-[1.02] group-active/mascot:translate-y-0.5 group-active/mascot:scale-[.98]"
+      >
+        <source src={idleVideoHevc} type='video/quicktime; codecs="hvc1"' />
+        <source src={idleVideo} type="video/webm" />
+      </video>
     </div>
   )
 }
