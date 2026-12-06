@@ -16,7 +16,7 @@ const styles = {
   strip: '@container min-w-0',
   // gap-px over a border-coloured fill draws the hairlines; 2 or 4 columns so a row never ends in a hole.
   stats: 'grid grid-cols-2 gap-3 [&>*]:rounded-xl @min-[800px]:grid-cols-4',
-  stat: `group m-0 grid min-h-11 cursor-pointer grid-cols-[28px_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5 border-0 bg-surface px-4 py-3 text-start text-ink wrap-normal ${press} ${focus} hover:not-disabled:not-aria-pressed:bg-info-bg disabled:cursor-default aria-pressed:bg-info-bg aria-pressed:text-primary @max-[520px]:grid-cols-1`,
+  stat: `group m-0 grid min-h-11 cursor-pointer grid-cols-[28px_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5 border-0 bg-surface px-4 py-3 text-start text-ink wrap-normal ${press} ${focus} hover:not-disabled:not-aria-pressed:bg-info-bg disabled:cursor-default disabled:opacity-100 disabled:text-text-muted aria-pressed:bg-info-bg aria-pressed:text-primary @max-[520px]:grid-cols-1`,
   statLine: 'flex min-w-0 items-baseline gap-1.5 text-[13px] leading-5 font-semibold [&_strong]:text-[24px] [&_strong]:leading-7 [&_strong]:font-extrabold [&_strong]:tracking-[-.02em] [&_strong]:tabular-nums group-disabled:[&_strong]:text-text-muted',
   statHint: 'col-start-2 truncate text-[12px] leading-4 text-text-muted @max-[520px]:col-start-1',
 

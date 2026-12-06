@@ -7,16 +7,15 @@ const styles = {
   header: 'flex flex-wrap items-end justify-between gap-x-6 gap-y-3 [&>div:first-child]:min-w-0 [&>div:first-child]:flex-[1_1_280px] [&_h1]:m-0 [&_h1]:text-[24px] [&_h1]:leading-[30px] [&_h1]:font-extrabold [&_h1]:tracking-[-.02em] [&_p]:mt-0.5 [&_p]:mb-0 [&_p]:max-w-[64ch] [&_p]:text-[14px] [&_p]:text-text-secondary',
 
   strip: '@container grid min-w-0',
-  // gap-px over a border-coloured fill draws the hairlines; 2 or 4 columns so a row never ends in a hole.
-  stats: 'grid grid-cols-2 gap-2 @min-[800px]:grid-cols-4',
-  stat: `group m-0 grid min-h-11 cursor-pointer grid-cols-[28px_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5 rounded-xl border-0 bg-surface px-4 py-3 text-start text-ink ${press} ${focus} hover:not-disabled:not-aria-pressed:bg-info-bg disabled:cursor-default aria-pressed:bg-info-bg aria-pressed:text-primary data-[urgent=true]:bg-danger-bg wrap-normal [&>svg]:row-span-2 @max-[520px]:grid-cols-1`,
+  stats: 'grid grid-cols-1 gap-3 @min-[700px]:grid-cols-3',
+  stat: `group m-0 grid min-h-11 cursor-pointer grid-cols-[28px_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5 rounded-xl border-0 bg-surface px-4 py-3 text-start text-ink ${press} ${focus} hover:not-disabled:not-aria-pressed:bg-info-bg disabled:cursor-default disabled:opacity-100 disabled:text-text-muted aria-pressed:bg-info-bg aria-pressed:text-primary data-[urgent=true]:bg-danger-bg wrap-normal [&>svg]:row-span-2`,
   statLine: 'flex min-w-0 items-baseline gap-1.5 text-[13px] leading-5 font-semibold [&_strong]:text-[24px] [&_strong]:leading-7 [&_strong]:font-extrabold [&_strong]:tracking-[-.02em] [&_strong]:tabular-nums group-data-[urgent=true]:[&_strong]:text-danger-text group-disabled:[&_strong]:text-text-muted',
-  statHint: 'col-start-2 truncate @max-[520px]:col-start-1 text-[12px] leading-4 text-text-muted',
+  statHint: 'col-start-2 truncate text-[12px] leading-4 text-text-muted',
 
   card: 'min-w-0 grid gap-4',
-  toolbar: 'flex flex-wrap items-center gap-x-2 gap-y-2 [&>div]:flex-[0_1_190px] max-md:[&>div]:flex-[1_1_150px]',
-  count: 'm-0 flex-[1_1_180px] text-[12px] leading-5 tabular-nums text-text-muted',
-  search: 'flex h-9 min-w-0 flex-[0_1_280px] items-center gap-2 rounded-[8px] bg-surface px-3 text-text-muted focus-within:outline-2 focus-within:outline-primary max-md:min-h-11 max-md:basis-full [&_input]:min-h-0 [&_input]:w-full [&_input]:min-w-0 [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:text-[13px] [&_input]:text-ink [&_input]:outline-none [&_input::placeholder]:text-text-muted',
+  toolbar: 'flex flex-wrap items-center gap-2 [&>div]:flex-[0_1_190px] [&>div_button]:border-border max-md:[&>div]:flex-[1_1_150px] max-md:[&>div_button]:min-h-11',
+  count: 'm-0 flex-[1_1_180px] text-[13px] leading-5 font-medium tabular-nums text-text-secondary',
+  search: 'flex min-h-[38px] min-w-0 flex-[0_1_280px] items-center gap-2 rounded-[10px] border border-border bg-surface px-3 text-text-muted transition-[border-color,box-shadow] duration-150 hover:border-primary focus-within:border-primary focus-within:shadow-[0_0_0_3px_rgb(36_71_209/14%)] max-md:min-h-11 max-md:basis-full [&_input]:min-h-0 [&_input]:w-full [&_input]:min-w-0 [&_input]:border-0 [&_input]:bg-transparent [&_input]:p-0 [&_input]:text-[13px] [&_input]:text-ink [&_input]:caret-primary [&_input]:outline-none [&_input::placeholder]:text-text-muted',
   reset: `m-0 min-h-10 cursor-pointer rounded-button border-0 bg-transparent px-3 text-[13px] font-semibold text-primary hover:bg-nav-hover ${focus} max-md:min-h-11`,
 
   split: 'grid min-w-0 items-start gap-4 lg:grid-cols-12',
