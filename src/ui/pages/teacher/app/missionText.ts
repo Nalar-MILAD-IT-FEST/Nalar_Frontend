@@ -5,8 +5,8 @@ import type { MissionRubric } from '@/domain/model/Teacher'
 export const versionWord: Readonly<Record<string, string>> = { draft: 'Draf', reviewed: 'Ditinjau', locked: 'Terkunci' }
 export const rubricWord: readonly [keyof MissionRubric, string][] = [['claim', 'Klaim'], ['evidence', 'Bukti'], ['mechanism', 'Mekanisme'], ['transfer', 'Transfer']]
 export const moveWord: Readonly<Record<string, string>> = {
-  request_justification: 'Minta alasan', counter_example: 'Contoh pembanding', transfer: 'Terapkan ke situasi lain', decompose: 'Urai langkah',
-  refuse_and_redirect: 'Tolak dan arahkan kembali', deeper_reason: 'Alasan lebih dalam', explain_mechanism: 'Jelaskan mekanisme', simpler_reason: 'Alasan lebih sederhana',
+  request_justification: 'Minta alasan', counter_example: 'Contoh tandingan', transfer: 'Terapkan ke situasi baru', decompose: 'Pecah masalah',
+  refuse_and_redirect: 'Tolak dan arahkan', deeper_reason: 'Gali alasan lebih dalam', explain_mechanism: 'Jelaskan mekanisme', simpler_reason: 'Sederhanakan alasan',
 }
 
 // Why the dialog took this step. The AI's own sentence wins; these cover a turn without one.
@@ -47,10 +47,12 @@ const refusals: Readonly<Record<string, string>> = {
   IDEMPOTENCY_KEY_REUSED: 'Isian berubah setelah dikirim. Periksa kembali permintaan revisi.',
   REVISION_NO_CHANGE: 'Pilih bagian atau ubah tujuan, konsep, atau judul versi.',
   REVISION_BASE_INVALID: 'Versi dasar belum memiliki paket lengkap. Buat draf lengkap terlebih dahulu.',
-  REVISION_SETTINGS_UNSUPPORTED: 'Revisi AI mendukung 2–3 konsep, 4–6 giliran, dan durasi 5–20 menit.',
+  REVISION_SETTINGS_UNSUPPORTED: 'Pengaturan versi ini (jumlah konsep, giliran, atau durasi) belum didukung revisi AI. Edit manual atau buat draf baru.',
+  REVISION_FEEDBACK_INVALID: 'Masukan revisi belum valid. Periksa bagian dan pertanyaan yang dipilih.',
   REVISION_QUESTIONS_UNKNOWN: 'Pertanyaan yang dipilih tidak ditemukan dalam versi dasar.',
   MISSION_REVISION_UNAVAILABLE: 'Revisi AI belum tersedia. Versi yang ada tetap dapat digunakan.',
-  ITEM_NOT_APPROVED: 'Konsep atau miskonsepsi versi ini sudah tidak aktif atau belum disetujui.',
+  ITEM_NOT_APPROVED: 'Konsep atau miskonsepsi versi ini sudah tidak aktif atau belum disetujui. Buka antrean tinjauan di basis pengetahuan.',
+  VERSION_NOT_REVIEWED: 'Versi ini belum ditinjau. Tandai sudah ditinjau sebelum diterbitkan.',
   MISSION_BUSY: 'Draf misi ini sedang disusun. Tunggu sampai selesai, lalu arsipkan.',
   MISSION_ARCHIVED: 'Misi ini sudah diarsipkan. Buka Diarsipkan untuk membaca riwayatnya.',
   KNOWLEDGE_BASE_ARCHIVED: 'Topik misi ini sudah diarsipkan. Misi tetap dapat dibaca, tetapi tidak dapat diubah atau diterbitkan.',

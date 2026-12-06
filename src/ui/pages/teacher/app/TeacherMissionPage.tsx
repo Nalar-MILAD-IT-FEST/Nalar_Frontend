@@ -71,6 +71,7 @@ export function TeacherMissionPage({ service, kb, base, schoolId }: { service: T
   const jobDone = useCallback((job: Job) => {
     setJobBusy(false)
     if (job.generation_result) navigate(`${path}?v=${job.generation_result.version_number}`, { replace: true })
+    else if (job.status === 'succeeded') navigate(path, { replace: true })
     refresh()
   }, [navigate, path, refresh])
   const libraryPath = `${base}/missions${archivedLibrary || data?.mission.archived_at ? '?status=archived' : ''}`
@@ -127,6 +128,17 @@ export function TeacherMissionPage({ service, kb, base, schoolId }: { service: T
       navigate(`${path}?${query.toString()}`, { replace: true })
     })
   }
+  function generate() {
+    void run('generate', (signal) => service.generateMission(mission.id, signal, followUpOf), (queued) => { setJobId(queued.job_id); setJobBusy(true); navigate(`${path}?job=${queued.job_id}`, { replace: true, state: { followUpOf } }) })
+  }
+  const names: Record<string, string> = Object.fromEntries((detail?.concepts ?? []).map((c) => [c.id, c.name]))
+  function failedAction(job: Job) {
+    if (!canEditMission) return null
+    if (job.kind === 'mission_generate' && ['MISSION_TARGETS_UNAVAILABLE', 'MISSION_TARGET_SELECTION_INVALID'].includes(job.error_code ?? '')) return <p><Link to={`${base}/knowledge-base/${mission.knowledge_base_id}`}>Setujui lebih banyak konsep di basis pengetahuan</Link></p>
+    if (job.kind === 'mission_generate') return <div className="mt-2"><Button tone="secondary" pending={pending === 'generate'} pendingLabel="Meminta draf…" disabled={pending !== '' || jobBusy} onClick={generate}><Icon name="sparkle" size={14} />Coba buat ulang</Button></div>
+    if (job.kind === 'mission_revise' && version?.can_revise_with_ai) return <div className="mt-2"><Button tone="secondary" disabled={pending !== '' || jobBusy || draft !== null} onClick={() => { setFailure(null); setRevision({ component: null }) }}><Icon name="sparkle" size={14} />Ubah masukan dan coba lagi</Button></div>
+    return null
+  }
   const said = failure && missionRefusal(failure)
 
   return <div className={styles.content}>
@@ -135,7 +147,7 @@ export function TeacherMissionPage({ service, kb, base, schoolId }: { service: T
       <div className={styles.actions}>
         {canEditMission && (version?.can_revise_with_ai
           ? <Button tone="secondary" disabled={pending !== '' || draft !== null || jobBusy} onClick={() => { setFailure(null); setRevision({ component: null }) }}><Icon name="sparkle" size={14} />Revisi dengan AI</Button>
-          : <Button tone="secondary" pending={pending === 'generate'} pendingLabel="Meminta draf…" disabled={pending !== '' || draft !== null || jobBusy} onClick={() => { void run('generate', (signal) => service.generateMission(mission.id, signal, followUpOf), (queued) => { setJobId(queued.job_id); setJobBusy(true); navigate(`${path}?job=${queued.job_id}`, { replace: true, state: { followUpOf } }) }) }}><Icon name="sparkle" size={14} />{version ? 'Buat ulang dengan AI' : 'Buat draf dengan AI'}</Button>)}
+          : <Button tone="secondary" pending={pending === 'generate'} pendingLabel="Meminta draf…" disabled={pending !== '' || draft !== null || jobBusy} onClick={generate}><Icon name="sparkle" size={14} />{version ? 'Buat ulang dengan AI' : 'Buat draf dengan AI'}</Button>)}
         {canEditVersion && version.status === 'draft' && <Button pending={pending === 'review'} pendingLabel="Memeriksa…" disabled={pending !== '' || draft !== null} onClick={() => { void run('review', (signal) => service.reviewMissionVersion(mission.id, version.version_number, signal)) }}><Icon name="check" size={14} />Tandai sudah ditinjau</Button>}
         {isLatest && archivedAt === null && publishable(mission) && <Link className={styles.publish} to={`${path}/publish`}><Icon name="send" size={14} />Terbitkan ke kelas</Link>}
         {mission.archived_at && <RestoreAction blocked={detail?.archived_at != null} action={(signal) => service.restoreMission(mission.id, signal)} onDone={() => navigate(path, { replace: true })} refusal={missionRestoreRefusal} />}
@@ -145,14 +157,14 @@ export function TeacherMissionPage({ service, kb, base, schoolId }: { service: T
     {archivedAt ? <Feedback title="Misi diarsipkan">Diarsipkan {formatDayTime(archivedAt)}. Versi dan riwayat tetap dapat dibaca. Arsip tidak dapat diubah atau diterbitkan.{mission.archived_at && (detail?.archived_at ? <> Untuk memulihkannya, pulihkan dulu <Link to={`${base}/knowledge-base/${mission.knowledge_base_id}?status=archived`}>topiknya</Link>.</> : ' Pulihkan misi ini agar bisa diubah dan diterbitkan lagi.')}</Feedback> : !mission.can_edit && <p className={styles.note}>Misi ini dibuat rekan guru. Anda bisa membacanya, tetapi tidak mengubahnya.</p>}
     {version && latest && !isLatest && <p className={styles.note}>Anda melihat versi {version.version_number}. <Link to={path}>Buka versi terbaru (v{latest.version_number})</Link></p>}
     <LiveFeedback error={error} online={online} refresh={refresh} />
-    {jobId && <JobNotice key={jobId} kb={kb} jobId={jobId} onDone={jobDone} />}
+    {jobId && <JobNotice key={jobId} kb={kb} jobId={jobId} onDone={jobDone} failedAction={failedAction} names={names} />}
     {failure && <Feedback tone="warning" title={said ?? failure.message} announce>
       {failure.problems.length > 0 && <ul>{[...new Set(failure.problems)].map((code) => <li key={code}>{problemWord(code)}</li>)}</ul>}
       {!said && failure.requestId && <small>Referensi: {failure.requestId}</small>}
     </Feedback>}
     {!version && <Feedback title="Belum ada draf">{archivedAt ? 'Misi ini diarsipkan sebelum draf disusun.' : mission.can_edit ? 'Minta AI menyusun draf dari konsep yang sudah disetujui, lalu periksa hasilnya di sini.' : 'Pembuat misi belum menyusun drafnya.'}</Feedback>}
     {version?.base_version_id && (comparisonBase
-      ? <MissionVersionComparison key={version.id} base={comparisonBase} version={version} names={Object.fromEntries((detail?.concepts ?? []).map((c) => [c.id, c.name]))} />
+      ? <MissionVersionComparison key={version.id} base={comparisonBase} version={version} names={names} />
       : <Feedback tone="warning" title="Versi dasar belum dapat dimuat">Perbandingan belum tersedia. Muat ulang halaman untuk memeriksa versi dasar.</Feedback>)}
     {revision && canEditMission && version?.can_revise_with_ai && latest && <MissionRevisionForm key={version.id} version={version} latestId={latest.id} concepts={detail?.concepts ?? null} initialComponent={revision.component} initialInput={revision.component === null && revisionRequest?.status === 'failed' && revisionRequest.intent.base_version_id === version.id ? revisionRequest.intent : null} pending={pending !== ''} error={failure ? said ?? failure.message : null} onClose={() => setRevision(null)} onSubmit={revise} />}
     <div className={styles.layout}>
@@ -184,11 +196,11 @@ export function TeacherMissionPage({ service, kb, base, schoolId }: { service: T
           <thead><tr><th scope="col">Dimensi</th>{[0, 1, 2, 3, 4].map((score) => <th key={score} scope="col">{score}</th>)}</tr></thead>
           <tbody>{rubricWord.map(([key, label]) => <tr key={key}><th scope="row">{label}</th>{version.rubric[key].map((level, index) => <td key={index}>{level}</td>)}</tr>)}</tbody>
         </table></div>}
-        {current === 'bank' && version && <ul className={styles.bank}>{[...new Set(version.question_bank.map((question) => question.move))].map((move) => {
-          const questions = version.question_bank.filter((question) => question.move === move)
-          return <li key={move}>
-            <div className={styles.bankHead}><h3>{moveWord[move] ?? move}</h3><span>{questions.length} pertanyaan</span>{moveHint[move] && <small className={styles.bankHint}>{moveHint[move]}</small>}</div>
-            {questions.map((question) => <p key={question.id}>{question.text}</p>)}
+        {current === 'bank' && version && <ul className={styles.bank}>{[...new Set(version.question_bank.map((question) => question.concept_id))].map((conceptId) => {
+          const questions = version.question_bank.filter((question) => question.concept_id === conceptId)
+          return <li key={conceptId}>
+            <div className={styles.bankHead}><h3>{names[conceptId] ?? 'Konsep'}</h3><span>{questions.length} pertanyaan</span></div>
+            {questions.map((question) => <p key={question.id} title={moveHint[question.move]}><small className={styles.bankHint}>{moveWord[question.move] ?? question.move} · {question.id}</small><br />{question.text}</p>)}
           </li>
         })}</ul>}
         {current === 'history' && <ol className={styles.versions}>{history.map((item) => <li key={item.version_number}>

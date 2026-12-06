@@ -62,7 +62,7 @@ export interface MissionRevisionFeedback {
   component: 'anchor_problem' | 'reference_reasoning' | 'rubric' | 'bank'
   issue: 'too_long' | 'too_difficult' | 'unfamiliar_context' | 'unclear_levels' | 'repetitive' | 'gives_hint' | 'science_concern' | 'other'
   desired_change: string
-  question_ids: string[]
+  question_ids?: string[]
 }
 export interface MissionRevisionInput {
   base_version_id: string
