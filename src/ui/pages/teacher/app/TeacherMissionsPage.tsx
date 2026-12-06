@@ -7,6 +7,7 @@ import { ButtonLink } from '@/ui/components/button/ButtonLink'
 import { Feedback } from '@/ui/components/feedback/Feedback'
 import { Icon } from '@/ui/components/icon/Icon'
 import { Loading } from '@/ui/components/loading/Loading'
+import { Nala } from '@/ui/components/nala/Nala'
 import { NalaEmpty } from '@/ui/components/nala/NalaState'
 import { Select } from '@/ui/components/select/Select'
 import { formatDay } from '@/ui/formatInstant'
@@ -55,6 +56,13 @@ export function TeacherMissionsPage({ service, base, schoolId }: { service: Teac
   const filtered = Boolean(query.trim()) || (status === 'active' && (filter !== 'all' || ownership !== 'all'))
   function reset() { setQuery(''); setFilter('all'); setOwnership('all') }
   const statusSwitch = <div className={styles.segment} role="group" aria-label="Status pustaka">{(['active', 'archived'] as const).map((value) => <button key={value} type="button" className={styles.segmentButton} aria-pressed={status === value} onClick={() => { const next = new URLSearchParams(params); if (value === 'archived') next.set('status', value); else next.delete('status'); setParams(next) }}>{value === 'active' ? 'Aktif' : 'Diarsipkan'}</button>)}</div>
+  const ready = data?.filter(publishable).length ?? 0
+  const reviewing = data?.filter((mission) => mission.can_edit && mission.latest_version?.status === 'draft').length ?? 0
+  const empty = data?.filter((mission) => mission.can_edit && !mission.latest_version).length ?? 0
+  const nala = status === 'archived' ? null : reviewing > 0
+    ? { mood: 'read' as const, text: <><b>{number.format(reviewing)} draf</b> menunggu Anda tinjau{ready > 0 ? <>, dan <b>{number.format(ready)} misi</b> sudah bisa diterbitkan</> : null}.</> }
+    : ready > 0 ? { mood: 'proud' as const, text: <><b>{number.format(ready)} misi</b> siap diterbitkan ke kelas.{empty > 0 ? ` ${number.format(empty)} lainnya belum punya draf.` : ''}</> }
+    : empty > 0 ? { mood: 'think' as const, text: <><b>{number.format(empty)} misi</b> belum punya draf. Buka salah satunya untuk mulai menyusun.</> } : null
   const drafts = data?.filter((mission) => matches(mission, 'draft')).length ?? 0
 
   return <div className={styles.page}>
@@ -82,6 +90,7 @@ export function TeacherMissionsPage({ service, base, schoolId }: { service: Teac
       </div>
       {visible.length === 0 ? <div className={styles.panel}><NalaEmpty mood="search" title="Tidak ada misi yang cocok" action={<button className={styles.reset} type="button" onClick={reset}>Tampilkan semua misi</button>}>Coba judul lain atau hapus filter untuk melihat seluruh misi.</NalaEmpty></div>
         : <div className={styles.table}>
+          {nala && <p className={styles.nala}><Nala mood={nala.mood} size={32} head animate /><span>{nala.text}</span></p>}
           <div className={styles.head} aria-hidden="true"><span>Judul</span><span>Status</span><span>Versi</span><span>Pembuat</span><span /></div>
           <ul className={styles.list} aria-label="Misi">{visible.map(mission => <MissionRow key={mission.id} mission={mission} base={base} service={service} onRestored={(item) => { setRestored(item.title); refresh() }} />)}</ul>
         </div>}
